@@ -97,7 +97,56 @@ function getDirectories(files) {
     .sort((a, b) => b.fileCount - a.fileCount)
     .slice(0, 30);
 }
+function analyzeDependencies(manifests) {
+  const packageJson = manifests['package.json'];
 
+  if (!packageJson) {
+    return {
+      detected: false,
+      ecosystem: null,
+      total: 0,
+      production: [],
+      development: [],
+    };
+  }
+
+  try {
+    const pkg = JSON.parse(packageJson);
+
+    const production = Object.entries(
+      pkg.dependencies || {}
+    ).map(([name, version]) => ({
+      name,
+      version,
+      type: 'production',
+    }));
+
+    const development = Object.entries(
+      pkg.devDependencies || {}
+    ).map(([name, version]) => ({
+      name,
+      version,
+      type: 'development',
+    }));
+
+    return {
+      detected: true,
+      ecosystem: 'npm',
+      total: production.length + development.length,
+      production,
+      development,
+    };
+  } catch {
+    return {
+      detected: false,
+      ecosystem: 'npm',
+      total: 0,
+      production: [],
+      development: [],
+      error: 'Unable to parse package.json',
+    };
+  }
+}
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
 
@@ -215,7 +264,11 @@ export default async function handler(req, res) {
         files: filePaths.slice(0, 3000),
       },
 
-      manifests,
+     manifests,
+
+      // New: Dependency Analysis
+      dependencies: analyzeDependencies(manifests),
+
       analyzedAt: new Date().toISOString(),
     });
   } catch (error) {
