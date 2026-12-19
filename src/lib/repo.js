@@ -137,12 +137,13 @@ export async function analyzeRepository(url) {
       },
       body: JSON.stringify({ url }),
     });
-  } catch {
+ } catch (error) {
+    console.error('GitRepoX Fetch Error:', error);
+
     throw new Error(
-      'Unable to connect to GitRepoX server. Please try again.'
+      `Connection failed: ${error?.name || 'Unknown'} - ${error?.message || String(error)}`
     );
   }
-
   let data;
 
   try {
