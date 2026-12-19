@@ -38,7 +38,7 @@ export default function DependencyAnalysis({ dependencies }) {
   );
 
   return (
-    <section className="glass rounded-2xl p-5 sm:p-6">
+    <section className="rounded-2xl border border-white/10 bg-black/30 p-5 sm:p-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="rounded-xl border border-neon/20 bg-neon/10 p-2.5">
