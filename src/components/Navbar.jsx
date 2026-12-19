@@ -64,16 +64,7 @@ export default function Navbar({ onGetStarted }) {
         </ul>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a
-            href={SITE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-full px-3 py-2 text-sm text-white/65 transition-colors hover:text-white"
-          >
-            <GithubIcon className="h-[18px] w-[18px]" />
-            GitHub
-            <ArrowUpRight className="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
-          </a>
+          
           <button type="button" onClick={getStarted} className="btn-primary h-10 px-5 text-sm">
             Get Started
           </button>
@@ -106,16 +97,7 @@ export default function Navbar({ onGetStarted }) {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={SITE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 border-b border-white/[0.06] py-4 font-display text-lg text-white/85"
-              >
-                <GithubIcon className="h-5 w-5" /> GitHub
-              </a>
-            </li>
+           
           </ul>
           <button type="button" onClick={getStarted} className="btn-primary mt-5 h-12 w-full text-[15px]">
             Get Started

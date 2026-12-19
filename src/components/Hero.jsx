@@ -68,7 +68,7 @@ export default function Hero({ onAnalyze }) {
             instead of days.
           </p>
 
-          <div className="mt-9 max-w-[620px] animate-fade-up" style={{ animationDelay: '0.24s' }}>
+          <div className="mt-9 max-w-[520px] animate-fade-up" style={{ animationDelay: '0.24s' }}>
             <RepoInput
               id="hero-repo"
               size="lg"

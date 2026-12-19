@@ -1,4 +1,4 @@
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Globe2Icon } from 'lucide-react';
 import Logo from './Logo';
 import { GithubIcon, LinkedinIcon, XIcon } from './Icons';
 import { NAV_LINKS, SITE } from '../config';
@@ -6,8 +6,12 @@ import { scrollToId } from '../lib/scroll';
 
 const SOCIAL = [
   { label: 'GitHub', href: SITE.github, icon: GithubIcon },
-  { label: 'X', href: SITE.x, icon: XIcon },
   { label: 'LinkedIn', href: SITE.linkedin, icon: LinkedinIcon },
+  {
+    label: 'Portfolio',
+    href: 'https://shubhamhub.vercel.app',
+    icon: Globe2Icon,
+  },
 ];
 
 export default function Footer() {

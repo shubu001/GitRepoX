@@ -261,8 +261,7 @@ export default function Mascot() {
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={() => setVars(0, 0)}
-      className="relative mx-auto aspect-square w-full max-w-[560px] animate-fade-up sm:max-w-[640px] lg:mx-0 lg:ml-[-4%] lg:w-[110%] lg:max-w-none"
-      style={{ perspective: '1200px', animationDelay: '0.15s' }}
+      className="relative mx-auto aspect-square w-[88%] max-w-[490px] animate-fade-up sm:w-full sm:max-w-[640px] lg:mx-0 lg:ml-[-4%] lg:w-[110%] lg:max-w-none"
     >
       {/* light pools */}
       <div
