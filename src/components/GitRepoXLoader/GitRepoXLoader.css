@@ -1,0 +1,124 @@
+/* Fully scoped: every selector starts with .grx-ld — nothing global is touched. */
+.grx-ld {
+  --grx-bg: #070809;
+  --grx-lime: #c6f432;
+  --grx-lime-rgb: 198, 244, 50;
+  --grx-exit: 750ms;
+  --grx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed; inset: 0; z-index: 2147483000;
+  background: var(--grx-bg); color: #f4f6ee;
+  display: grid; place-items: center; overflow: hidden;
+  font-family: inherit;
+  transition: opacity var(--grx-exit) ease, transform var(--grx-exit) var(--grx-ease), filter var(--grx-exit) ease;
+  will-change: opacity, transform;
+}
+.grx-ld *, .grx-ld *::before, .grx-ld *::after { box-sizing: border-box; }
+
+.grx-ld--exit { opacity: 0; transform: scale(1.06); filter: blur(6px); pointer-events: none; }
+
+/* ---------- backdrop ---------- */
+.grx-ld__ambient {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 46%, rgba(var(--grx-lime-rgb), .14), transparent 70%),
+    radial-gradient(ellipse 30% 25% at 50% 100%, rgba(var(--grx-lime-rgb), .08), transparent 70%);
+  opacity: 0; animation: grx-fade 1.6s ease .1s forwards;
+}
+.grx-ld__grid {
+  position: absolute; inset: -2px;
+  background-image:
+    linear-gradient(rgba(var(--grx-lime-rgb), .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--grx-lime-rgb), .07) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 48%, #000 10%, transparent 75%);
+          mask-image: radial-gradient(ellipse 60% 55% at 50% 48%, #000 10%, transparent 75%);
+  opacity: 0; animation: grx-grid 2.2s ease .3s forwards;
+}
+.grx-ld__vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75)); }
+
+.grx-ld__particles span {
+  position: absolute; left: calc(8% + var(--i) * 6.4%); bottom: -8px;
+  width: 2px; height: 2px; border-radius: 50%;
+  background: var(--grx-lime); box-shadow: 0 0 8px 1px rgba(var(--grx-lime-rgb), .8);
+ opacity: 0;
+animation: grx-rise var(--duration) linear var(--delay) infinite;
+}
+
+/* ---------- stage ---------- */
+.grx-ld__stage { transform: translateY(-90PX);position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 3.2vh, 28px); padding: 24px; }
+
+.grx-ld__logoWrap { position: relative; width: clamp(92px, 16vmin, 128px); aspect-ratio: 1; display: grid; place-items: center; }
+.grx-ld__halo {
+  position: absolute; inset: -70%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--grx-lime-rgb), .32), transparent 60%);
+  opacity: 0; animation: grx-halo 1.8s ease .35s forwards; filter: blur(6px);
+}
+.grx-ld__ring {
+  position: absolute; inset: -14%; border-radius: 30%;
+  border: 1px solid rgba(var(--grx-lime-rgb), .35);
+  opacity: 0; transform: scale(.7); animation: grx-ring 1.5s var(--grx-ease) .6s forwards;
+}
+.grx-ld__logoClip { position: relative; width: 100%; height: 100%; border-radius: 22%; overflow: hidden; }
+.grx-ld__logo {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  opacity: 0; transform: scale(.82); filter: blur(14px) brightness(.6);
+  animation: grx-logo 1.3s var(--grx-ease) .35s forwards, grx-glow 2.4s ease-in-out 1.7s infinite;
+}
+.grx-ld__scan {
+  position: absolute; left: 0; right: 0; top: 0; height: 38%;
+  background: linear-gradient(to bottom, transparent, rgba(var(--grx-lime-rgb), .55), transparent);
+  mix-blend-mode: screen; opacity: 0; transform: translateY(-110%);
+  animation: grx-scan 1.25s ease-in-out 1.05s 1 forwards;
+}
+
+/* ---------- wordmark ---------- */
+.grx-ld__word {
+  margin: 0; display: flex; font-weight: 700; letter-spacing: -.03em;
+  font-size: clamp(30px, 6.4vmin, 48px); line-height: 1;
+}
+.grx-ld__word span {
+  display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(8px);
+  animation: grx-letter .8s var(--grx-ease) var(--d) forwards;
+}
+.grx-ld__x { color: var(--grx-lime); text-shadow: 0 0 22px rgba(var(--grx-lime-rgb), .75); }
+
+/* ---------- status ---------- */
+.grx-ld__meta { display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; animation: grx-fade .8s ease 1.5s forwards; }
+.grx-ld__bar { width: clamp(120px, 22vmin, 180px); height: 1px; background: rgba(255,255,255,.1); overflow: hidden; position: relative; }
+.grx-ld__bar i {
+  position: absolute; inset: 0 auto 0 0; width: 40%;
+  background: linear-gradient(90deg, transparent, var(--grx-lime), transparent);
+  animation: grx-sweep 1.2s ease-in-out infinite;
+}
+.grx-ld__status {
+  margin: 0; font: 500 11px/1 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  letter-spacing: .14em; text-transform: uppercase; color: rgba(244,246,238,.55);
+  animation: grx-status .45s ease both;
+}
+.grx-ld__status b { color: var(--grx-lime); font-weight: 600; margin-right: .4em; }
+
+/* ---------- keyframes ---------- */
+@keyframes grx-fade { to { opacity: 1; } }
+@keyframes grx-grid { 0% { opacity: 0; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes grx-logo { to { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); } }
+@keyframes grx-glow {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(var(--grx-lime-rgb), .35)); }
+  50%      { filter: drop-shadow(0 0 28px rgba(var(--grx-lime-rgb), .6)); }
+}
+@keyframes grx-halo { to { opacity: 1; } }
+@keyframes grx-ring { to { opacity: 1; transform: scale(1); } }
+@keyframes grx-scan { 0% { opacity: 0; transform: translateY(-110%); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(290%); } }
+@keyframes grx-letter { to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes grx-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@keyframes grx-status { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes grx-rise {
+  0% { opacity: 0; transform: translateY(0); } 15% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-72vh); }
+}
+
+/* ---------- reduced motion: static, quick fade only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .grx-ld, .grx-ld--exit { transition: opacity .35s ease; transform: none; filter: none; }
+  .grx-ld__particles, .grx-ld__scan, .grx-ld__ring, .grx-ld__bar { display: none; }
+  .grx-ld *, .grx-ld *::before, .grx-ld *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}

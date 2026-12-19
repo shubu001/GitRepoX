@@ -124,7 +124,7 @@ export default function HowItWorks() {
                   </div>
                 </div>
 
-                <div className="glass glow-border rounded-3xl p-6 text-left lg:p-7">
+                <div className="glass glow-border rounded-3xl p-4 text-left lg:p-7">
                   <h3 className="font-display text-xl font-semibold tracking-tight">{step.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-white/55">{step.body}</p>
                   <div className="mt-6">{step.visual}</div>

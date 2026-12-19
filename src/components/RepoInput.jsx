@@ -47,9 +47,9 @@ export default function RepoInput({
             placeholder="https://github.com/owner/repository"
             aria-invalid={Boolean(error)}
             aria-describedby={error ? `${id}-error` : undefined}
-            className={`w-full min-w-0 bg-transparent font-mono text-white outline-none placeholder:text-white/30 focus-visible:outline-none ${
-              large ? 'h-14 text-[15px]' : 'h-12 text-sm'
-            }`}
+           className={`w-full min-w-0 bg-transparent font-mono text-white outline-none placeholder:text-white/30 focus-visible:outline-none max-sm:overflow-x-auto max-sm:whitespace-nowrap max-sm:touch-pan-x max-sm:[text-overflow:clip] ${
+  large ? 'h-14 text-[15px]' : 'h-12 text-sm'
+}`}
           />
         </div>
         <button

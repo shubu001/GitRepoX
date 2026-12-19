@@ -299,13 +299,13 @@ export default function Mascot() {
       <OrbitFront />
 
       {/* floating glass panels */}
-      <Float className="left-[-5%] top-[7%] hidden w-[35%] sm:block" depth={1.3} delay="0.4s">
+      <Float className="left-[-5%] top-[7%] block w-[35%] sm:block" depth={1.3} delay="0.4s">
         <CodePanel />
       </Float>
-      <Float className="right-[-5%] top-[17%] hidden w-[30%] sm:block" depth={1.8} delay="1.6s">
+     <Float className="right-[-5%] top-[17%] block w-[30%] sm:block" depth={1.8} delay="1.6s">
         <StatsPanel />
       </Float>
-      <Float className="bottom-[13%] left-[-4%] hidden w-[27%] sm:block" depth={1.1} delay="2.4s">
+      <Float className="bottom-[13%] left-[-4%] block w-[27%] sm:block" depth={1.1} delay="2.4s">
         <TreePanel />
       </Float>
       <Float className="bottom-[8%] right-[2%] w-[38%] sm:w-[25%]" depth={1.6} delay="0.9s">
