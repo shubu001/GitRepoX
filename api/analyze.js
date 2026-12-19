@@ -48,11 +48,14 @@ function getRepoDetails(input) {
 
 async function githubFetch(url) {
   const response = await fetch(url, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'GitRepoX-Repository-Analyzer',
-    },
+   headers: {
+  Accept: 'application/vnd.github+json',
+  'X-GitHub-Api-Version': '2022-11-28',
+  'User-Agent': 'GitRepoX-Repository-Analyzer',
+  ...(process.env.GITHUB_TOKEN
+    ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+    : {}),
+},
   });
 
   if (!response.ok) {
