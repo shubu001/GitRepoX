@@ -14,6 +14,7 @@ import Reveal from './Reveal';
 import RepoInput from './RepoInput';
 import { EXAMPLE_REPOS } from '../config';
 import { analyzeRepository, parseRepo } from '../lib/repo';
+import DependencyAnalysis from './DependencyAnalysis';
 
 function formatNumber(value) {
   return new Intl.NumberFormat('en-US').format(value || 0);
@@ -252,6 +253,11 @@ function Report({ repo, report, onReset }) {
             </p>
           )}
         </div>
+      </div>
+
+{/* New: Dependency Analysis */}
+      <div className="mt-6">
+        <DependencyAnalysis dependencies={report.dependencies} />
       </div>
 
       <div className="mt-6 rounded-2xl border border-white/10 bg-black/30 p-5">
