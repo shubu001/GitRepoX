@@ -7,11 +7,23 @@
     scroll-behavior: smooth;
     background: #070809;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
   body {
     @apply bg-ink font-sans text-white antialiased;
     margin: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   ::selection {
     background: #c5ff45;
     color: #070809;
