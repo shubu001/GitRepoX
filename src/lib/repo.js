@@ -126,3 +126,36 @@ export function generateReport({ owner, name }) {
     summary: `${name} is a ${s.primary} project with ${complexity.toLowerCase()} technical complexity, organised into ${modules} modules across roughly ${files.toLocaleString('en-US')} files. We found ${hotspots} maintainability hotspots worth reviewing first and ${advisories} dependency ${advisories === 1 ? 'advisory' : 'advisories'} to triage.`,
   };
 }
+export async function analyzeRepository(url) {
+  let response;
+
+  try {
+    response = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ url }),
+    });
+  } catch {
+    throw new Error(
+      'Unable to connect to GitRepoX server. Please try again.'
+    );
+  }
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error('Server returned an invalid response.');
+  }
+
+  if (!response.ok || !data.success) {
+    throw new Error(
+      data.error || 'Repository analysis failed.'
+    );
+  }
+
+  return data;
+}
